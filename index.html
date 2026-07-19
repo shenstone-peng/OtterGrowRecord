@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦦 小水獭成长提醒 · OtterGrowRecord</title>
+  <meta name="description" content="按宝宝月龄提醒每个阶段吃食住行学与习惯培养的注意事项" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦦</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🦦 小水獭成长提醒</h1>
+    <p class="subtitle">在对的时期，做对的事</p>
+  </header>
+
+  <section class="age-panel" id="agePanel">
+    <div class="age-input-row">
+      <label for="birthDate">宝宝出生日期</label>
+      <input type="date" id="birthDate" />
+      <button id="clearBirth" class="btn-ghost" hidden>清除</button>
+    </div>
+    <p class="age-display" id="ageDisplay"></p>
+  </section>
+
+  <nav class="category-tabs" id="categoryTabs" role="tablist"></nav>
+
+  <main class="content" id="content"></main>
+
+  <footer class="app-footer">
+    <p>数据保存在本机浏览器中 · <a href="https://github.com/shenstone-peng/OtterGrowRecord" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

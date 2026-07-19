@@ -1,2 +1,43 @@
-# OtterGrowRecord
-OtterGrowRecord
+# 🦦 OtterGrowRecord · 小水獭成长提醒
+
+一个纯前端的宝宝成长提醒页面：按月龄阶段记录「吃、住、行、学、习惯培养」各维度需要注意的事，输入宝宝出生日期后自动高亮当前所处阶段。
+
+## 功能
+
+- **按出生日期提醒**：输入宝宝出生日期（仅保存在本机浏览器 localStorage），自动计算月龄并高亮当前阶段，其余阶段折叠可展开。
+- **分类浏览**：习惯培养 / 吃 / 住 / 行 / 学，按分类页签切换（目前已收录「习惯培养」，其余待补充）。
+- **内容分级标注**：✅ 该做的 · 💡 认知要点 · ⚠️ 明确反对 · 🔒 不可谈判的安全硬规矩。
+- **零依赖**：纯 HTML/CSS/JS 静态页面，无构建步骤。
+
+## 本地运行
+
+直接用浏览器打开 `index.html`，或起一个静态服务器：
+
+```bash
+npx serve .
+```
+
+## 部署到 Vercel
+
+零配置，静态站点直接部署：
+
+```bash
+npm i -g vercel
+vercel
+```
+
+或在 [vercel.com](https://vercel.com) 上 Import 本仓库，Framework Preset 选 **Other**，无需任何构建命令，直接 Deploy。
+
+## 添加/修改内容
+
+所有内容都在 [`js/data.js`](js/data.js) 中维护，界面代码无需改动。数据结构：
+
+```text
+分类 (category) → 阶段 (stage, 含日龄区间) → 分节 (section, 含类型) → 条目 (item)
+```
+
+- 给空分类补内容：往对应分类的 `stages` 数组里加阶段即可。
+- 分节类型 `type`：`do`（该做的）/ `tip`（要点）/ `warn`(明确反对) / `rule`（安全硬规矩）。
+- 阶段的 `fromDays` / `toDays` 用于按出生日期匹配当前阶段。
+
+详细字段说明见 `js/data.js` 顶部注释。
