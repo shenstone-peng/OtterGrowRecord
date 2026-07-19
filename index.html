@@ -4,26 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🦦 小水獭成长提醒 · OtterGrowRecord</title>
-  <meta name="description" content="按宝宝月龄提醒每个阶段吃食住行学与习惯培养的注意事项" />
+  <meta name="description" content="按宝宝月龄自动编排今天该注意什么：今天 / 本阶段 / 遇到问题 / 全部内容" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦦</text></svg>" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="app-header">
-    <h1>🦦 小水獭成长提醒</h1>
-    <p class="subtitle">在对的时期，做对的事</p>
+    <div class="header-row">
+      <div class="baby-line" id="babyLine">🦦 小水獭成长提醒</div>
+      <button id="settingsBtn" class="btn-settings" title="设置出生日期">⚙️ 设置</button>
+    </div>
+    <div class="stage-line" id="stageLine"></div>
   </header>
 
-  <section class="age-panel" id="agePanel">
-    <div class="age-input-row">
-      <label for="birthDate">宝宝出生日期</label>
-      <input type="date" id="birthDate" />
-      <button id="clearBirth" class="btn-ghost" hidden>清除</button>
-    </div>
-    <p class="age-display" id="ageDisplay"></p>
+  <section class="settings-panel" id="settingsPanel" hidden>
+    <label for="birthDate">宝宝出生日期</label>
+    <input type="date" id="birthDate" />
+    <button id="clearBirth" class="btn-ghost">清除</button>
+    <p class="settings-hint">只保存在本机浏览器中，不会上传。</p>
   </section>
 
-  <nav class="category-tabs" id="categoryTabs" role="tablist"></nav>
+  <div class="stage-banner" id="stageBanner" hidden></div>
+
+  <nav class="main-tabs" id="mainTabs" role="tablist">
+    <button data-tab="today">今天</button>
+    <button data-tab="stage">本阶段</button>
+    <button data-tab="help">遇到问题</button>
+    <button data-tab="all">全部内容</button>
+  </nav>
 
   <main class="content" id="content"></main>
 
