@@ -1,0 +1,5 @@
+# 本地开发工具配置
+.claude/
+
+# Vercel
+.vercel
