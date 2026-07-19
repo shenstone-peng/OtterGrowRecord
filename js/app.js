@@ -302,6 +302,19 @@
   }
 
   // ---------- 全部内容 ----------
+  function sectionsHTML(sections) {
+    return sections
+      .map(
+        (sec) => `<div class="section ${sec.type}">
+        <h3>${
+          { do: '✅', tip: '💡', warn: '⚠️', rule: '🔒' }[sec.type] || ''
+        } ${sec.heading}</h3>
+        <ul>${sec.items.map((it) => itemHTML(it, false)).join('')}</ul>
+      </div>`
+      )
+      .join('');
+  }
+
   function renderAll() {
     const birth = getBirthDate();
     const days = birth ? ageInDays(birth) : null;
@@ -310,17 +323,28 @@
       (cat, i) =>
         `<button class="lib-tab${i === libIndex ? ' active' : ''}" data-lib="${i}">
           ${cat.icon} ${cat.name}${
-          cat.stages.length === 0 ? '<span class="badge">待补充</span>' : ''
+          cat.stages.length === 0 && !(cat.general || []).length
+            ? '<span class="badge">待补充</span>'
+            : ''
         }</button>`
     ).join('');
 
     const cat = LIBRARY[libIndex];
     let body;
-    if (!cat.stages.length) {
+    if (!cat.stages.length && !(cat.general || []).length) {
       body = `<div class="setup-card"><div class="big">${cat.icon}</div>
         <p>「${cat.name}」的内容还在整理中，敬请期待。</p></div>`;
     } else {
-      body = cat.stages
+      // 不分月龄的通用内容块，排在按月龄内容之前
+      body = (cat.general || [])
+        .map(
+          (block) => `<details class="lib-stage" open>
+          <summary><span class="stage-label">${block.label}</span></summary>
+          <div class="theme-body">${sectionsHTML(block.sections)}</div>
+        </details>`
+        )
+        .join('');
+      body += cat.stages
         .map((stage) => {
           const isCurrent =
             days !== null && days >= stage.fromDays && days < stage.toDays;
@@ -330,18 +354,7 @@
           <summary><span class="stage-label">${stage.label}</span> ${
             stage.motto
           }${isCurrent ? '<span class="current-tag">当前阶段</span>' : ''}</summary>
-          <div class="theme-body">
-            ${stage.sections
-              .map(
-                (sec) => `<div class="section ${sec.type}">
-                <h3>${
-                  { do: '✅', tip: '💡', warn: '⚠️', rule: '🔒' }[sec.type] || ''
-                } ${sec.heading}</h3>
-                <ul>${sec.items.map((it) => itemHTML(it, false)).join('')}</ul>
-              </div>`
-              )
-              .join('')}
-          </div>
+          <div class="theme-body">${sectionsHTML(stage.sections)}</div>
         </details>`;
         })
         .join('');
